@@ -1,0 +1,45 @@
+/* 河南农大智慧考勤 - 全局设计令牌（uni.scss 会被自动注入到每个 scss 中） */
+
+/* 主色 */
+$c-primary: #3aac6e;
+$c-primary-dark: #2e9e62;
+$c-primary-light: #eaf7f0;
+
+/* 辅助色 */
+$c-blue: #3981ed;
+$c-blue-light: #eaf2ff;
+$c-orange: #f5a93c;
+$c-orange-light: #fff4e3;
+$c-red: #e4584f;
+$c-red-light: #fdeeed;
+$c-purple: #7b6cf6;
+
+/* 渐变 */
+$grad-green: linear-gradient(135deg, #3aac6e, #57c58b);
+$grad-green-deep: linear-gradient(135deg, #2e9e62, #3aac6e);
+$grad-blue: linear-gradient(135deg, #3981ed, #5b9bff);
+$grad-orange: linear-gradient(135deg, #f5a93c, #ffc46b);
+$grad-page: linear-gradient(180deg, #ffffff 0%, #f6fbf7 46%, #f1f9f3 100%);
+
+/* 背景 / 卡片 */
+$c-bg: #f6fbf7;
+$c-card: #ffffff;
+$radius-sm: 16rpx;
+$radius: 24rpx;
+$radius-lg: 32rpx;
+$radius-xl: 40rpx;
+$shadow-card: 0 8rpx 24rpx rgba(58, 172, 110, 0.08);
+$shadow-btn: 0 12rpx 28rpx rgba(58, 172, 110, 0.28);
+$shadow-up: 0 -6rpx 24rpx rgba(31, 45, 61, 0.06);
+
+/* 文字 */
+$c-text: #1f2d3d;
+$c-text-sub: #8a94a6;
+$c-text-placeholder: #b4bcc8;
+$c-line: #eff3f0;
+
+/* 间距 */
+$pad: 32rpx;
+$gap: 24rpx;
+$nav-h: 88rpx;
+$tab-h: 112rpx;

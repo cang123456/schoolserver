@@ -1,0 +1,61 @@
+# ===== 后端 server（Maven / Spring Boot）=====
+server/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# 运行期产物（上传图片、日志）
+server/uploads/
+server/logs/
+logs/
+*.log
+
+# ===== 管理后台 front-server（Vite / Vue）=====
+front-server/node_modules/
+front-server/dist/
+front-server/.vite/
+front-server/logs/
+
+# ===== 移动端 front（uni-app / Vite）=====
+front/node_modules/
+front/dist/
+front/unpackage/
+front/.hbuilderx/
+front/.vite/
+
+# 通用 Node 产物
+node_modules/
+dist/
+unpackage/
+.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 人脸识别服务 model_Facial_recognition（Python）=====
+model_Facial_recognition/.venv/
+model_Facial_recognition/venv/
+**/__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+# 模型权重（体积大，由 scripts/download_models.py 首次运行下载）
+model_Facial_recognition/models/*.onnx
+
+# ===== IDE / 编辑器 / 系统文件 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 环境变量本地覆盖（保留 .env.development / .env.production）=====
+.env.local
+.env.*.local
+*.env.local

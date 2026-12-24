@@ -1,0 +1,262 @@
+/**
+ * 全局样式 / 设计变量 / Element Plus 主题覆盖
+ * 品牌主色 #3AAC6E
+ */
+:root {
+  --brand: #3aac6e;
+  --brand-dark: #2f8c59;
+  --brand-light: #eaf7f0;
+  --blue: #3981ed;
+  --orange: #f5a93c;
+  --red: #e4584f;
+  --page-bg: #f6fbf7;
+  --text-1: #1f2d3d;
+  --text-2: #5b6b7b;
+  --text-3: #93a1b0;
+  --line: #e8f0ea;
+  --shadow-card: 0 4px 16px rgba(58, 172, 110, 0.08);
+  --radius-card: 12px;
+
+  /* Element Plus 主题变量覆盖 */
+  --el-color-primary: #3aac6e;
+  --el-color-primary-light-3: #6fc493;
+  --el-color-primary-light-5: #9ad6b4;
+  --el-color-primary-light-7: #c1e7d1;
+  --el-color-primary-light-8: #d7f0e2;
+  --el-color-primary-light-9: #eaf7f0;
+  --el-color-primary-dark-2: #2f8c59;
+  --el-color-success: #3aac6e;
+  --el-color-success-light-9: #eaf7f0;
+  --el-color-warning: #f5a93c;
+  --el-color-danger: #e4584f;
+  --el-color-error: #e4584f;
+  --el-color-info: #8b9aab;
+  --el-border-radius-base: 8px;
+  --el-text-color-primary: #1f2d3d;
+  --el-text-color-regular: #5b6b7b;
+  --el-border-color-light: #e8f0ea;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-1);
+  font-family: var(--el-font-family);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+/* ------------------------------ 卡片容器 ------------------------------ */
+.panel {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+}
+
+.panel + .panel {
+  margin-top: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+
+  &::before {
+    content: '';
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--brand);
+  }
+}
+
+/* Element Plus 卡片统一风格 */
+.el-card {
+  border: none !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--line) !important;
+  font-weight: 600;
+  padding: 16px 20px !important;
+}
+
+.el-card__body {
+  padding: 18px 20px !important;
+}
+
+/* ------------------------------ 页面骨架 ------------------------------ */
+.page {
+  padding: 20px 24px 28px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  .el-input,
+  .el-select {
+    width: 190px;
+  }
+
+  .el-date-editor {
+    width: 260px;
+  }
+}
+
+.filter-bar + .panel,
+.filter-bar + .el-card {
+  margin-top: 16px;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gap-8 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.text-muted {
+  color: var(--text-3);
+}
+
+/* ------------------------------ 表格 ------------------------------ */
+.el-table {
+  --el-table-header-bg-color: #f6fbf7;
+  --el-table-border-color: var(--line);
+  --el-table-row-hover-bg-color: #f2fbf6;
+  font-size: 13px;
+
+  th.el-table__cell {
+    background: #f6fbf7 !important;
+    color: var(--text-2) !important;
+    font-weight: 600;
+  }
+}
+
+/* ------------------------------ 统计卡 ------------------------------ */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  .stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-3);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-1);
+  }
+
+  .stat-extra {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 6px;
+  }
+}
+
+/* ------------------------------ 过渡动画 ------------------------------ */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.22s ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ------------------------------ 滚动条 ------------------------------ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5e3d9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 侧边栏折叠时隐藏 overflow，避免菜单弹出被裁切 */
+.el-menu--collapse {
+  .el-sub-menu__title span,
+  .el-menu-item span {
+    display: none;
+  }
+}

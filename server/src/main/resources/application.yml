@@ -1,0 +1,124 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: campus-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/hnau_campus?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      # 请假附件、导入 Excel 上传上限
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      table-underline: true
+
+# 业务自定义配置
+campus:
+  jwt:
+    # 生产环境通过环境变量 CAMPUS_JWT_SECRET 覆盖
+    secret: ${CAMPUS_JWT_SECRET:hnau-campus-secret-key-2026}
+    expire-hours: ${CAMPUS_JWT_EXPIRE_HOURS:24}
+  warning:
+    # 学业预警定时任务表达式，可通过环境变量 CAMPUS_WARNING_CRON 覆盖
+    cron: ${CAMPUS_WARNING_CRON:0 0 2 * * ?}
+  upload:
+    # 上传文件根目录，对外通过 /files/** 访问
+    path: ${CAMPUS_UPLOAD_PATH:./uploads}
+  log:
+    # 日志文件目录，logback-spring.xml 读取
+    path: ${CAMPUS_LOG_PATH:./logs}
+  ai:
+    # 总开关：false 时 /ai/ask 完全走规则引擎
+    enabled: ${CAMPUS_AI_ENABLED:true}
+    provider: openai-compatible
+    # OpenAI 兼容协议地址（阿里云百炼 MaaS 工作空间，末尾不带 /chat/completions）
+    base-url: ${CAMPUS_AI_BASE_URL:https://ws-fnkwccg0p9sy8jaz.cn-beijing.maas.aliyuncs.com/compatible-mode/v1}
+    # 密钥只从环境变量注入，不入库、不入日志
+    api-key: ${CAMPUS_AI_API_KEY:}
+    model: ${CAMPUS_AI_MODEL:deepseek-v4.1-flash}
+    temperature: 0.3
+    # 推理模型 max_tokens 过小会只输出思考过程，默认给足
+    max-tokens: 1200
+    connect-timeout-ms: 5000
+    read-timeout-ms: 30000
+    stream-timeout-ms: 90000
+    stream: true
+    history-rounds: 6
+    # 未配密钥 / 超时 / 5xx / 限流时降级规则引擎
+    fallback-to-rule: true
+    enable-thinking: false
+    allowed-tools: attendance,grade,leave,warning,classroom
+    rate-limit:
+      per-user-per-minute: 20
+      global-per-minute: 300
+  security:
+    # true：密码明文存储（演示/测试阶段便于查看验证）；false：恢复 BCrypt 摘要
+    plain-password: ${CAMPUS_PLAIN_PASSWORD:true}
+  face:
+    # 总开关：false 时打卡流程不触碰人脸逻辑，与未接入时行为一致
+    enabled: ${CAMPUS_FACE_ENABLED:false}
+    provider: ${CAMPUS_FACE_PROVIDER:remote}
+    # Python 人脸服务地址（独立进程，默认只监听本机）
+    service-url: ${CAMPUS_FACE_SERVICE_URL:http://127.0.0.1:8000}
+    # 服务间共享 Token，与 Python 侧 FACE_TOKEN 一致，只从环境变量注入
+    token: ${CAMPUS_FACE_TOKEN:}
+    # optional：服务不可用也能打卡（标记降级）；required：必须核验通过
+    mode: ${CAMPUS_FACE_MODE:optional}
+    threshold: 0.5
+    feature-dim: 512
+    # L0 关闭活体 / L1 帧间活体
+    liveness: ${CAMPUS_FACE_LIVENESS:L1}
+    max-retry: 3
+    lock-minutes: 10
+    connect-timeout-ms: 1000
+    read-timeout-ms: 3000
+    breaker-failures: 5
+    breaker-seconds: 30
+    # 打卡照片保留天数，到期由定时任务清理
+    photo-retention-days: 30
+
+logging:
+  level:
+    com.hnau.campus: info
+  # 文件输出与滚动策略见 logback-spring.xml（按天滚动，保留 7 天）
+
+# 健康检查：仅暴露 health/info，/actuator/health 已在拦截器白名单内
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+# 接口文档：knife4j 增强 UI 在 /api/doc.html，原生 OpenAPI 描述在 /api/v3/api-docs
+springdoc:
+  packages-to-scan: com.hnau.campus.controller
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

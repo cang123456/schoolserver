@@ -1,0 +1,136 @@
+{
+  "easycom": {
+    "autoscan": true
+  },
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/register/index",
+      "style": {
+        "navigationBarTitleText": "注册账号"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "今日考勤"
+      }
+    },
+    {
+      "path": "pages/checkin/index",
+      "style": {
+        "navigationBarTitleText": "考勤打卡"
+      }
+    },
+    {
+      "path": "pages/face/index",
+      "style": {
+        "navigationBarTitleText": "人脸打卡"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "考勤统计"
+      }
+    },
+    {
+      "path": "pages/report/index",
+      "style": {
+        "navigationBarTitleText": "考勤报表"
+      }
+    },
+    {
+      "path": "pages/my-attendance/index",
+      "style": {
+        "navigationBarTitleText": "我的考勤"
+      }
+    },
+    {
+      "path": "pages/classroom/index",
+      "style": {
+        "navigationBarTitleText": "空教室推荐"
+      }
+    },
+    {
+      "path": "pages/grade/index",
+      "style": {
+        "navigationBarTitleText": "成绩查询"
+      }
+    },
+    {
+      "path": "pages/warning/index",
+      "style": {
+        "navigationBarTitleText": "学业预警"
+      }
+    },
+    {
+      "path": "pages/detail/index",
+      "style": {
+        "navigationBarTitleText": "数据统计"
+      }
+    },
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/teacher-apply/index",
+      "style": {
+        "navigationBarTitleText": "成绩申报"
+      }
+    },
+    {
+      "path": "pages/gpa/index",
+      "style": {
+        "navigationBarTitleText": "绩点与成绩"
+      }
+    },
+    {
+      "path": "pages/free-room/index",
+      "style": {
+        "navigationBarTitleText": "空余教室"
+      }
+    },
+    {
+      "path": "pages/leave/index",
+      "style": {
+        "navigationBarTitleText": "考勤中心"
+      }
+    },
+    {
+      "path": "pages/leave-type/index",
+      "style": {
+        "navigationBarTitleText": "请假类型"
+      }
+    },
+    {
+      "path": "pages/ai/index",
+      "style": {
+        "navigationBarTitleText": "AI 助手"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "河南农大智慧考勤",
+    "navigationBarBackgroundColor": "#F6FBF7",
+    "backgroundColor": "#F6FBF7",
+    "backgroundColorTop": "#F6FBF7",
+    "backgroundColorBottom": "#F6FBF7"
+  }
+}

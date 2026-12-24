@@ -1,0 +1,202 @@
+/* 通用布局与组件样式 */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background-color: $c-bg;
+  box-sizing: border-box;
+}
+
+.page--grad {
+  background: $grad-page;
+}
+
+.page--tab {
+  padding-bottom: 190rpx;
+}
+
+.page--bar {
+  padding-bottom: 210rpx;
+}
+
+.wrap {
+  padding-left: $pad;
+  padding-right: $pad;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row--between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.card {
+  background-color: $c-card;
+  border-radius: $radius;
+  box-shadow: $shadow-card;
+}
+
+.sec {
+  margin-top: 36rpx;
+}
+
+.sec__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 0 4rpx;
+}
+
+.sec__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: $c-text;
+}
+
+.sec__more {
+  font-size: 24rpx;
+  color: $c-text-sub;
+}
+
+.press {
+  transition: transform 0.16s ease;
+}
+
+.press:active {
+  transform: scale(0.98);
+}
+
+.ell {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.pill--green {
+  color: $c-primary;
+  background-color: $c-primary-light;
+}
+
+.pill--blue {
+  color: $c-blue;
+  background-color: $c-blue-light;
+}
+
+.pill--orange {
+  color: $c-orange;
+  background-color: $c-orange-light;
+}
+
+.pill--red {
+  color: $c-red;
+  background-color: $c-red-light;
+}
+
+.pill--gray {
+  color: #8d9a93;
+  background-color: #f1f4f2;
+}
+
+.btn {
+  height: 96rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: $grad-green;
+  box-shadow: $shadow-btn;
+}
+
+.btn--deep {
+  color: #ffffff;
+  background: $grad-green-deep;
+  box-shadow: 0 12rpx 28rpx rgba(46, 158, 98, 0.3);
+}
+
+.btn--blue {
+  color: #ffffff;
+  background: $grad-blue;
+  box-shadow: 0 12rpx 28rpx rgba(57, 129, 237, 0.26);
+}
+
+.btn--ghost {
+  color: $c-primary;
+  background-color: #ffffff;
+  border: 2rpx solid rgba(58, 172, 110, 0.42);
+}
+
+.btn--disabled {
+  color: #ffffff !important;
+  background: #c9d3cd !important;
+  box-shadow: none !important;
+}
+
+.divider {
+  height: 1px;
+  background-color: $c-line;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+}
+
+.field__label {
+  font-size: 28rpx;
+  color: $c-text;
+}
+
+.field__value {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: $c-text-sub;
+}
+
+.icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
