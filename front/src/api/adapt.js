@@ -57,6 +57,7 @@ const HOME_MENUS = [
   { key: 'leave', name: '我的请假', icon: 'doc', url: '/pages/leave/index' },
   { key: 'grade', name: '成绩查询', icon: 'award', url: '/pages/grade/index' },
   { key: 'classroom', name: '空教室查询', icon: 'school', url: '/pages/classroom/index' },
+  { key: 'dorm', name: '宿舍随心选', icon: 'home', url: '/pages/dorm/index' },
   { key: 'message', name: '消息通知', icon: 'bell', url: '/pages/warning/index' },
   { key: 'warning', name: '学业预警', icon: 'alert', url: '/pages/detail/index' },
   { key: 'setting', name: '设置', icon: 'settings', url: '/pages/ai/index' }

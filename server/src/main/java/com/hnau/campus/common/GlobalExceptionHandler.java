@@ -12,8 +12,8 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(BizException.class)
-    public R<Void> handleBiz(BizException e) {
-        return R.fail(e.getCode(), e.getMessage());
+    public R<Object> handleBiz(BizException e) {
+        return new R<>(e.getCode(), e.getMessage(), e.getData());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -94,6 +94,16 @@ campus:
     breaker-seconds: 30
     # 打卡照片保留天数，到期由定时任务清理
     photo-retention-days: 30
+  dorm:
+    # 总开关：false 时 /dorm/** 与 /admin/dorm/** 统一返回 50300
+    enabled: ${CAMPUS_DORM_ENABLED:true}
+    # 选房限流：同一学生每秒 / 每分钟最多提交次数
+    select-rate-per-second: ${CAMPUS_DORM_SELECT_RATE_PER_SECOND:1}
+    select-rate-per-minute: ${CAMPUS_DORM_SELECT_RATE_PER_MINUTE:10}
+    # 单次 Excel 导入上限
+    max-beds-per-import: ${CAMPUS_DORM_MAX_BEDS_PER_IMPORT:10000}
+    max-import-file-mb: ${CAMPUS_DORM_MAX_IMPORT_FILE_MB:2}
+    import-batch-size: ${CAMPUS_DORM_IMPORT_BATCH_SIZE:500}
 
 logging:
   level:

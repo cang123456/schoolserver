@@ -122,6 +122,36 @@
       "style": {
         "navigationBarTitleText": "个人中心"
       }
+    },
+    {
+      "path": "pages/dorm/index",
+      "style": {
+        "navigationBarTitleText": "宿舍随心选"
+      }
+    },
+    {
+      "path": "pages/dorm/buildings",
+      "style": {
+        "navigationBarTitleText": "选择楼栋"
+      }
+    },
+    {
+      "path": "pages/dorm/rooms",
+      "style": {
+        "navigationBarTitleText": "选择房间"
+      }
+    },
+    {
+      "path": "pages/dorm/beds",
+      "style": {
+        "navigationBarTitleText": "选择床位"
+      }
+    },
+    {
+      "path": "pages/dorm/mine",
+      "style": {
+        "navigationBarTitleText": "我的宿舍"
+      }
     }
   ],
   "globalStyle": {

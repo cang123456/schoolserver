@@ -33,6 +33,14 @@ public class PermissionPolicy {
             new Rule("GET", Pattern.compile("^/leaves/my$"), ALL_ROLES),
             new Rule("GET", Pattern.compile("^/grades/(my|analysis)$"), ALL_ROLES),
             new Rule("GET", Pattern.compile("^/warnings/my$"), ALL_ROLES),
+            // ===== 宿舍随心选 =====
+            // H5 查询：登录即可；提交选房：路径放行后在 Service 层严格校验仅学生
+            new Rule("GET", Pattern.compile("^/dorm(/.*)?$"), ALL_ROLES),
+            new Rule("POST", Pattern.compile("^/dorm/select$"), ALL_ROLES),
+            // 兜底：/dorm 下除选房外的任何写操作一律管理员
+            new Rule("POST|PUT|DELETE", Pattern.compile("^/dorm(/.*)?$"), ADMIN),
+            // 管理端宿舍接口全部仅管理员
+            new Rule("GET|POST|PUT|DELETE", Pattern.compile("^/admin/dorm(/.*)?$"), ADMIN),
             // ===== 管理端写操作 =====
             new Rule("GET", Pattern.compile("^/(students|teachers)(/.*)?$"), ADMIN_TEACHER),
             new Rule("POST|PUT|DELETE", Pattern.compile("^/(students|teachers|classes)(/.*)?$"), ADMIN),
